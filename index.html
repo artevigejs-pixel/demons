@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2c1e16">
+  <meta name="description" content="Spectr Coffee — specialty coffee roasters. От сбора урожая до идеальной обжарки.">
+  <title>Spectr Coffee | Roasters</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500&display=swap');
+    :root { --bg:#2c1e16; --card:#3b2a20; --cream:#e8dcc8; --accent:#d4a373; --muted:rgba(232,220,200,.68); }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--cream); font-family:'Montserrat',sans-serif; }
+    a { color:inherit; }
+    nav { padding:25px 5%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(232,220,200,.1); position:sticky; top:0; z-index:10; background:rgba(44,30,22,.94); backdrop-filter:blur(12px); }
+    .logo { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; letter-spacing:2px; color:var(--accent); text-decoration:none; }
+    .nav-links { display:flex; gap:30px; }
+    .nav-links a { color:var(--cream); text-decoration:none; font-size:11px; letter-spacing:2px; text-transform:uppercase; opacity:.72; transition:.3s; }
+    .nav-links a:hover { opacity:1; color:var(--accent); }
+    .hero { min-height:620px; padding:115px 5% 120px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at center, #493326 0%, #2c1e16 68%); }
+    .hero-badge { color:var(--accent); font-size:11px; letter-spacing:5px; text-transform:uppercase; margin-bottom:24px; }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3.2rem,8vw,6rem); line-height:.98; font-weight:600; margin-bottom:28px; }
+    .hero h1 span { display:block; font-style:italic; color:var(--accent); }
+    .hero p { max-width:620px; margin:0 auto 38px; font-size:14px; line-height:1.9; color:var(--muted); }
+    .btn { display:inline-block; padding:15px 38px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; text-transform:uppercase; font-size:10px; letter-spacing:2px; transition:.3s; }
+    .btn:hover { background:var(--accent); color:var(--bg); }
+    .section-kicker { color:var(--accent); text-transform:uppercase; letter-spacing:4px; font-size:10px; margin-bottom:16px; }
+    .about { padding:105px 8%; display:flex; gap:8%; align-items:center; max-width:1400px; margin:auto; }
+    .about-text { flex:1; }
+    .about-text h2, .section-heading { font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,5vw,3.5rem); line-height:1.05; margin-bottom:24px; color:var(--accent); font-weight:600; }
+    .about-text p { font-size:14px; line-height:1.9; color:var(--muted); }
+    .about-stats { display:flex; flex-wrap:wrap; gap:38px; margin-top:38px; }
+    .stat h4 { font-family:'Cormorant Garamond',serif; font-size:2.6rem; color:var(--accent); font-weight:600; }
+    .stat span { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); }
+    .about-img { flex:1; min-height:420px; background:linear-gradient(0deg,rgba(44,30,22,.08),rgba(44,30,22,.08)),url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=85&w=1200') center/cover; border-radius:8px; box-shadow:-18px 18px 0 var(--card); }
+    .services { padding:95px 8%; background:#261a14; text-align:center; }
+    .services .section-heading { margin-bottom:48px; }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1200px; margin:auto; text-align:left; }
+    .service-card { background:var(--card); padding:34px 28px; border:1px solid rgba(212,163,115,.12); }
+    .service-number { font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--accent); margin-bottom:22px; }
+    .service-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:12px; }
+    .service-card p { color:var(--muted); font-size:13px; line-height:1.8; }
+    .contact { padding:90px 5%; text-align:center; background:radial-gradient(ellipse at center,#493326 0%,#2c1e16 70%); }
+    .contact .section-heading { margin-bottom:16px; }
+    .contact p { color:var(--muted); font-size:14px; line-height:1.8; margin-bottom:30px; }
+    .contact-links { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; }
+    footer { padding:24px 5%; border-top:1px solid rgba(232,220,200,.1); display:flex; justify-content:space-between; gap:16px; color:var(--muted); font-size:10px; letter-spacing:1px; }
+    @media(max-width:768px) {
+      nav { padding:20px 5%; } .logo { font-size:22px; } .nav-links { gap:14px; } .nav-links a { font-size:9px; letter-spacing:1px; }
+      .hero { min-height:540px; padding:90px 6%; } .about { flex-direction:column; padding:75px 7%; gap:45px; }
+      .about-img { width:100%; min-height:300px; } .service-grid { grid-template-columns:1fr; } .services { padding:75px 7%; }
+      .about-stats { gap:25px; } footer { flex-direction:column; text-align:center; }
+    }
+    @media(max-width:420px) { .nav-links { gap:10px; } .nav-links a { font-size:8px; } .logo { font-size:19px; letter-spacing:1px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="#top">SPECTR COFFEE</a>
+    <div class="nav-links">
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <span class="hero-badge">Since 2024</span>
+      <h1>A Full Spectrum <span>of Coffee Flavors</span></h1>
+      <p>Кофе — это больше, чем напиток. Это тщательно продуманный процесс, от сбора урожая до идеальной обжарки. Мы раскрываем весь спектр вкусов.</p>
+      <a href="#about" class="btn">Discover More</a>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-text">
+        <div class="section-kicker">Our philosophy</div>
+        <h2>Working with us from the inside.</h2>
+        <p>Мы — команда энтузиастов кофе, объединенная страстью к ремеслу. Наши эксперты работают в тесном сотрудничестве с фермерами со всего мира, чтобы обеспечить высочайшее качество каждой чашки.</p>
+        <div class="about-stats">
+          <div class="stat"><h4>50+</h4><span>Farmers</span></div>
+          <div class="stat"><h4>18</h4><span>Countries</span></div>
+          <div class="stat"><h4>100%</h4><span>Organic</span></div>
+        </div>
+      </div>
+      <div class="about-img" role="img" aria-label="Кофейные зёрна"></div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-kicker">What we do</div>
+      <h2 class="section-heading">Crafted with care.</h2>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-number">01</div>
+          <h3>Careful Sourcing</h3>
+          <p>Находим выразительные лоты и выстраиваем долгосрочные отношения с фермерами, уделяя внимание происхождению и качеству зерна.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-number">02</div>
+          <h3>Artisan Roasting</h3>
+          <p>Подбираем профиль обжарки для каждого зерна, чтобы подчеркнуть его характер, баланс и естественную сладость.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-number">03</div>
+          <h3>Coffee Experience</h3>
+          <p>Делимся знаниями о кофе и помогаем подобрать зерно и способ приготовления под ваши вкусовые предпочтения.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-kicker">Get in touch</div>
+      <h2 class="section-heading">Let's talk coffee.</h2>
+      <p>Хотите узнать больше о нашем кофе или обсудить сотрудничество?<br>Будем рады познакомиться.</p>
+      <div class="contact-links">
+        <a class="btn" href="mailto:hello@spectrcoffee.com">Email Us</a>
+        <a class="btn" href="#top">Back to Top</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2024 SPECTR COFFEE ROASTERS</span>
+    <span>A FULL SPECTRUM OF COFFEE FLAVORS</span>
+  </footer>
+</body>
+</html>
